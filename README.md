@@ -1,43 +1,68 @@
-# Project Title:
-Market Review and Performance Analysis
+# Market Performance Analytics (Python + ML)
 
-# Project Objective:
-To provide actionable insights into market trends, asset class performance, and macroeconomic indicators to support informed investment decisions.
+> Market-trend and asset-performance analytics to support investment decisions · **~2016** · Python data science
 
-# Technical Approach:
-**1. Data Acquisition and Preprocessing:**
-* **Data Sources:** Utilized APIs and web scraping techniques to extract historical and real-time market data from various sources, including Morningstar, Bloomberg, FactSet, LIM, and LANA.
-* **Data Cleaning:** Cleaned and standardized the data to ensure consistency and accuracy. Handled missing values, outliers, and inconsistencies using appropriate techniques.
+**Role:** Data & AI Platform Architect (early career — Data Scientist / Analyst)
+**Type:** Portfolio case study — architecture & approach are representative; production code is proprietary.
 
-**2. Exploratory Data Analysis (EDA)**
-* Conducted in-depth EDA to understand the underlying patterns and trends in the data.
-* Visualized data using various charts and plots to identify key insights.
+---
 
-**3. Time Series Analysis**
-* Employed time series forecasting models (e.g., ARIMA, LSTM) to predict future market trends.
-* Evaluated the accuracy of forecasts using appropriate metrics.
+## Context
 
-**4. Statistical Analysis**
-* Utilized statistical techniques like hypothesis testing and correlation analysis to identify significant relationships between variables.
+Portfolio managers needed a clearer, faster read on market trends and relative asset-class performance to inform allocation decisions. The raw material — historical and near-real-time market data from Morningstar, Bloomberg, FactSet, LIM and LANA — was abundant but under-exploited.
 
-**5. Machine Learning**
-* Applied machine learning algorithms (e.g., random forest, XGBoost) to build predictive models for asset prices and market sentiment.
+This project (**circa 2016**) built an analytics workflow that cleaned and explored that data, forecast forward trends, and surfaced signals through interactive dashboards. It marks the **data science** stage of my journey: I moved beyond pure ETL into statistics, time-series forecasting and machine learning — still firmly in the Python ecosystem, before the cloud/lakehouse era.
 
-**6. Data Visualization**
-* Created interactive dashboards to visualize market trends, asset class performance, and macroeconomic indicators.
+## Architecture
 
-# Impact and Benefits:
-* **Enhanced Decision-Making:** Provided data-driven insights to support portfolio managers.
-* **Improved Risk Management:** Identified potential risks and opportunities in the market.
-* **Optimized Portfolio Allocation:** Informed portfolio allocation decisions based on data-driven insights.
-* **Enhanced Investor Communication:** Communicated complex market information effectively through clear and concise visualizations.
+```mermaid
+flowchart LR
+  SRC[Market data sources<br/>Morningstar · Bloomberg · FactSet · LIM · LANA] --> ACQ[Acquisition<br/>APIs + web scraping]
+  ACQ --> CLEAN[Cleaning &<br/>standardization]
+  CLEAN --> EDA[Exploratory<br/>Data Analysis]
+  EDA --> FE[Feature<br/>engineering]
+  FE --> TS[Time-series models<br/>ARIMA · LSTM]
+  FE --> ML[ML models<br/>Random Forest · XGBoost]
+  TS --> DASH[Interactive<br/>dashboards]
+  ML --> DASH
+```
 
-# Technical Skills Utilized:
+## Tech stack
 
-* **Programming Languages:** Python
-* **Data Engineering:** Data extraction, cleaning, and preprocessing
-* **Data Analysis:** Exploratory Data Analysis, Statistical Analysis
-* **Machine Learning:** Time series forecasting, classification, and regression
-* **Data Visualization:** Creation of interactive dashboards
+- **Languages:** Python, SQL
+- **Data wrangling:** pandas, NumPy
+- **Statistics / forecasting:** ARIMA, hypothesis testing, correlation analysis
+- **Machine learning:** scikit-learn (Random Forest), XGBoost; LSTM for sequence forecasting
+- **Visualization:** Matplotlib / Seaborn, interactive dashboards
+- **Ingestion:** vendor APIs, web scraping
 
-By leveraging data science techniques, this project enabled the team to make informed investment decisions and stay ahead of market trends.
+## Data model & architecture
+
+- **Tidy, analysis-ready frames** — heterogeneous vendor feeds conformed into consistent time-indexed panels (entity × date × metric).
+- **Feature store (lightweight)** — engineered features (returns, rolling stats, momentum, macro indicators) materialized for reuse across models.
+- **Train / validation / backtest split** — temporal splits to respect time ordering and avoid look-ahead leakage.
+
+## Key design decisions
+
+- **EDA before modeling** — deliberate exploratory analysis to understand regimes and distributions, so model choice was evidence-driven rather than reflexive.
+- **Classical + ML side by side** — ARIMA for interpretable baselines, LSTM/boosted trees where non-linearity paid off; compared honestly on the same backtest.
+- **Leakage-aware validation** — strictly temporal splits and backtests, because random k-fold would have flattered the forecasts.
+- **Decisions, not dashboards** — every visual tied to an allocation/risk question a PM actually asks.
+
+## Outcome & impact
+
+- Gave portfolio managers **data-driven** trend and performance insight in place of intuition-heavy reviews.
+- Surfaced **risks and opportunities** earlier through forecasting and anomaly-aware analysis.
+- Informed **allocation decisions** with quantified signals and clear visual communication.
+- Built the modeling and feature-engineering muscle that later underpinned ML/MLOps and GenAI work.
+
+## Where this sits in my journey
+
+Part of my **Data & AI Platform Architect** portfolio — the **~2016 Data Science** stage.
+
+⏮ prev: [structured-finance-pricing-pipeline-python-sql](https://github.com/kamalakarpeta/structured-finance-pricing-pipeline-python-sql) · ⏭ next: [predictive-error-rca-ml-nlp](https://github.com/kamalakarpeta/predictive-error-rca-ml-nlp)
+Full journey: https://kamalakarpeta.github.io
+
+## Contact
+
+LinkedIn: https://www.linkedin.com/in/kamalakarpeta/
