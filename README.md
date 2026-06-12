@@ -1,8 +1,8 @@
 # Market Data Pipeline & Feature Platform (Python)
 
-> Curated, analysis-ready market datasets that power downstream forecasting and analytics · **~2016** · Python data engineering
+> Curated, analysis-ready market datasets that power downstream forecasting and analytics · **2016** · Python data engineering
 
-**Role:** Data & AI Platform Architect (early career — Data Engineer)
+**Role at the time:** Data Engineer · *(2016 — Data Engineer → Senior Data Engineer years)*
 **Type:** Portfolio case study — architecture & approach are representative; production code is proprietary.
 
 ---
@@ -56,7 +56,7 @@ flowchart LR
 
 ## Where this sits in my journey
 
-Part of my **Data & AI Platform Architect** portfolio — the **~2016** stage, where my data engineering began explicitly serving downstream analysts and data scientists.
+Part of my journey toward **Data & AI Platform Architect** — the **2016** stage, when I was a **Data Engineer** and my pipelines began explicitly serving downstream analysts and data scientists.
 
 ⏮ prev: [structured-finance-pricing-pipeline-python-sql](https://github.com/kamalakarpeta/structured-finance-pricing-pipeline-python-sql) · ⏭ next: [predictive-error-rca-ml-nlp](https://github.com/kamalakarpeta/predictive-error-rca-ml-nlp)
 Full journey: https://kamalakarpeta.github.io
