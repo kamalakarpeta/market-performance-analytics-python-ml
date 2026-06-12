@@ -1,17 +1,17 @@
-# Market Performance Analytics (Python + ML)
+# Market Data Pipeline & Feature Platform (Python)
 
-> Market-trend and asset-performance analytics to support investment decisions · **~2016** · Python data science
+> Curated, analysis-ready market datasets that power downstream forecasting and analytics · **~2016** · Python data engineering
 
-**Role:** Data & AI Platform Architect (early career — Data Scientist / Analyst)
+**Role:** Data & AI Platform Architect (early career — Data Engineer)
 **Type:** Portfolio case study — architecture & approach are representative; production code is proprietary.
 
 ---
 
 ## Context
 
-Portfolio managers needed a clearer, faster read on market trends and relative asset-class performance to inform allocation decisions. The raw material — historical and near-real-time market data from Morningstar, Bloomberg, FactSet, LIM and LANA — was abundant but under-exploited.
+Portfolio managers, **data analysts and quantitative researchers** wanted to study market trends and relative asset-class performance — but the raw material from Morningstar, Bloomberg, FactSet, LIM and LANA arrived in inconsistent formats, identifiers and frequencies. Every analyst was re-cleaning the same vendor feeds before they could do any real analysis.
 
-This project (**circa 2016**) built an analytics workflow that cleaned and explored that data, forecast forward trends, and surfaced signals through interactive dashboards. It marks the **data science** stage of my journey: I moved beyond pure ETL into statistics, time-series forecasting and machine learning — still firmly in the Python ecosystem, before the cloud/lakehouse era.
+This project (**circa 2016**) is a **data engineering** build: I ingested, cleaned and conformed those feeds into consistent, time-indexed, **analysis-ready datasets** — a lightweight **feature platform** — so the downstream consumers could run their own EDA, forecasting (ARIMA/LSTM) and ML signal models (Random Forest/XGBoost) without ever touching raw vendor data. I built the data substrate; the modeling was theirs. It marks the stage where my pipelines began explicitly **serving data scientists and analysts** as first-class customers.
 
 ## Architecture
 
@@ -19,46 +19,44 @@ This project (**circa 2016**) built an analytics workflow that cleaned and explo
 flowchart LR
   SRC[Market data sources<br/>Morningstar · Bloomberg · FactSet · LIM · LANA] --> ACQ[Acquisition<br/>APIs + web scraping]
   ACQ --> CLEAN[Cleaning &<br/>standardization]
-  CLEAN --> EDA[Exploratory<br/>Data Analysis]
-  EDA --> FE[Feature<br/>engineering]
-  FE --> TS[Time-series models<br/>ARIMA · LSTM]
-  FE --> ML[ML models<br/>Random Forest · XGBoost]
-  TS --> DASH[Interactive<br/>dashboards]
-  ML --> DASH
+  CLEAN --> CONF[Conform to<br/>entity × date × metric panels]
+  CONF --> FEAT[(Feature tables<br/>returns · rolling stats · macro)]
+  FEAT --> AN[Data analysts<br/>EDA · dashboards]
+  FEAT --> DS[Data scientists<br/>ARIMA · LSTM · XGBoost]
 ```
 
 ## Tech stack
 
 - **Languages:** Python, SQL
-- **Data wrangling:** pandas, NumPy
-- **Statistics / forecasting:** ARIMA, hypothesis testing, correlation analysis
-- **Machine learning:** scikit-learn (Random Forest), XGBoost; LSTM for sequence forecasting
-- **Visualization:** Matplotlib / Seaborn, interactive dashboards
 - **Ingestion:** vendor APIs, web scraping
+- **Data wrangling / pipeline:** pandas, NumPy
+- **Storage / modeling:** relational store + materialized feature tables
+- **Serving to consumers:** clean time-indexed panels and engineered feature tables
+- *(Downstream, by analysts/scientists, not me: ARIMA, LSTM, Random Forest, XGBoost)*
 
 ## Data model & architecture
 
-- **Tidy, analysis-ready frames** — heterogeneous vendor feeds conformed into consistent time-indexed panels (entity × date × metric).
-- **Feature store (lightweight)** — engineered features (returns, rolling stats, momentum, macro indicators) materialized for reuse across models.
-- **Train / validation / backtest split** — temporal splits to respect time ordering and avoid look-ahead leakage.
+- **Conformed time panels** — heterogeneous vendor feeds standardized into consistent `entity × date × metric` frames so any consumer joins them the same way.
+- **Lightweight feature store** — reusable engineered features (returns, rolling statistics, momentum, macro indicators) materialized once and shared, instead of every analyst recomputing them.
+- **Point-in-time correctness** — features stored with as-of timestamps so downstream backtests don't suffer look-ahead leakage. The pipeline guarantees the temporal integrity; the modelers rely on it.
 
 ## Key design decisions
 
-- **EDA before modeling** — deliberate exploratory analysis to understand regimes and distributions, so model choice was evidence-driven rather than reflexive.
-- **Classical + ML side by side** — ARIMA for interpretable baselines, LSTM/boosted trees where non-linearity paid off; compared honestly on the same backtest.
-- **Leakage-aware validation** — strictly temporal splits and backtests, because random k-fold would have flattered the forecasts.
-- **Decisions, not dashboards** — every visual tied to an allocation/risk question a PM actually asks.
+- **Build the substrate, not the model** — my deliverable is clean, trustworthy, reusable data; EDA and forecasting are downstream workloads I enable.
+- **Conform once, consume many times** — standardizing vendor feeds centrally removed duplicated cleaning effort across the analytics team.
+- **Engineer features as a shared asset** — a common feature layer gives every consumer the same definitions and prevents metric drift between analysts.
+- **Bake in point-in-time discipline** — as-of timestamps protect downstream backtests from leakage at the data layer, where it belongs.
 
 ## Outcome & impact
 
-- Gave portfolio managers **data-driven** trend and performance insight in place of intuition-heavy reviews.
-- Surfaced **risks and opportunities** earlier through forecasting and anomaly-aware analysis.
-- Informed **allocation decisions** with quantified signals and clear visual communication.
-- Built the modeling and feature-engineering muscle that later underpinned ML/MLOps and GenAI work.
+- **Self-service analytics** — analysts and data scientists consumed ready-to-use datasets instead of wrangling raw vendor feeds.
+- **Consistency across the team** — one conformed schema and shared features eliminated divergent, ad-hoc cleaning.
+- **Faster time-to-insight** — downstream forecasting/ML work started from clean features, not from scratch.
+- Established the **feature-engineering and consumer-serving** patterns that later scaled onto the lakehouse.
 
 ## Where this sits in my journey
 
-Part of my **Data & AI Platform Architect** portfolio — the **~2016 Data Science** stage.
+Part of my **Data & AI Platform Architect** portfolio — the **~2016** stage, where my data engineering began explicitly serving downstream analysts and data scientists.
 
 ⏮ prev: [structured-finance-pricing-pipeline-python-sql](https://github.com/kamalakarpeta/structured-finance-pricing-pipeline-python-sql) · ⏭ next: [predictive-error-rca-ml-nlp](https://github.com/kamalakarpeta/predictive-error-rca-ml-nlp)
 Full journey: https://kamalakarpeta.github.io
