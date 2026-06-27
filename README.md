@@ -56,7 +56,7 @@ flowchart LR
 
 ## Where this sits in my journey
 
-Part of my journey toward **Data & AI Platform Architect** — the **2016** stage, when I was a **Data Engineer** and my pipelines began explicitly serving downstream analysts and data scientists.
+Part of my journey toward **Data & AI Platform Engineer** — the **2016** stage, when I was a **Data Engineer** and my pipelines began explicitly serving downstream analysts and data scientists.
 
 ⏮ prev: [structured-finance-pricing-pipeline-python-sql](https://github.com/kamalakarpeta/structured-finance-pricing-pipeline-python-sql) · ⏭ next: [predictive-error-rca-ml-nlp](https://github.com/kamalakarpeta/predictive-error-rca-ml-nlp)
 Full journey: https://kamalakarpeta.github.io
