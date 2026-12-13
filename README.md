@@ -9,7 +9,7 @@
 
 ## Context
 
-Portfolio managers, **data analysts and quantitative researchers** wanted to study market trends and relative asset-class performance — but the raw material from Morningstar, Bloomberg, FactSet, LIM and LANA arrived in inconsistent formats, identifiers and frequencies. Every analyst was re-cleaning the same vendor feeds before they could do any real analysis.
+Portfolio managers, **data analysts and quantitative researchers** wanted to study market trends and relative asset-class performance — but the raw material from Morningstar, Bloomberg, FactSet and other vendor feeds arrived in inconsistent formats, identifiers and frequencies. Every analyst was re-cleaning the same vendor feeds before they could do any real analysis.
 
 This project (**circa 2016**) is a **data engineering** build: I ingested, cleaned and conformed those feeds into consistent, time-indexed, **analysis-ready datasets** — a lightweight **feature platform** — so the downstream consumers could run their own EDA, forecasting (ARIMA/LSTM) and ML signal models (Random Forest/XGBoost) without ever touching raw vendor data. I built the data substrate; the modeling was theirs. It marks the stage where my pipelines began explicitly **serving data scientists and analysts** as first-class customers.
 
@@ -17,7 +17,7 @@ This project (**circa 2016**) is a **data engineering** build: I ingested, clean
 
 ```mermaid
 flowchart LR
-  SRC[Market data sources<br/>Morningstar · Bloomberg · FactSet · LIM · LANA] --> ACQ[Acquisition<br/>APIs + web scraping]
+  SRC[Market data sources<br/>Morningstar · Bloomberg · FactSet · other vendors] --> ACQ[Acquisition<br/>APIs + web scraping]
   ACQ --> CLEAN[Cleaning &<br/>standardization]
   CLEAN --> CONF[Conform to<br/>entity × date × metric panels]
   CONF --> FEAT[(Feature tables<br/>returns · rolling stats · macro)]
