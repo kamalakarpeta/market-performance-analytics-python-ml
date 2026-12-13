@@ -2,7 +2,7 @@
 
 > Curated, analysis-ready market datasets that power downstream forecasting and analytics · **2016** · Python data engineering
 
-**Role at the time:** Data Engineer · *(2016 — Data Engineer → Senior Data Engineer years)*
+**Role at the time:** Data Researcher II · S&P Global (via Genpact) · *(2016)*
 **Type:** Portfolio case study — architecture & approach are representative; production code is proprietary.
 
 ---
@@ -56,7 +56,7 @@ flowchart LR
 
 ## Where this sits in my journey
 
-Part of my journey toward **Data & AI Platform Engineer** — the **2016** stage, when I was a **Data Engineer** and my pipelines began explicitly serving downstream analysts and data scientists.
+Part of my journey toward **Staff Data Engineer**: the **2016 Python automation** stage, as a **Data Researcher II** at S&P Global, when my pipelines began serving downstream analysts and data scientists.
 
 ⏮ prev: [structured-finance-pricing-pipeline-python-sql](https://github.com/kamalakarpeta/structured-finance-pricing-pipeline-python-sql) · ⏭ next: [predictive-error-rca-ml-nlp](https://github.com/kamalakarpeta/predictive-error-rca-ml-nlp)
 Full journey: https://kamalakarpeta.github.io
